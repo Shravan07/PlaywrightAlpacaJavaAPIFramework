@@ -16,13 +16,17 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
           cache: maven
-      - name: Run tests
-        run: >
-          mvn -B test
-          -DALPACA_API_KEY_ID="$ALPACA_API_KEY_ID"
-          -DALPACA_API_SECRET_KEY="$ALPACA_API_SECRET_KEY"
-          -DALPACA_API_BASE_URL="$ALPACA_API_BASE_URL"
+      - name: Create test config
+        run: |
+          test -n "$ALPACA_API_KEY_ID"
+          test -n "$ALPACA_API_SECRET_KEY"
+          test -n "$ALPACA_API_BASE_URL"
+          printf 'ALPACA_API_KEY_ID=%s\nALPACA_API_SECRET_KEY=%s\nALPACA_API_BASE_URL=%s\n' \
+            "$ALPACA_API_KEY_ID" "$ALPACA_API_SECRET_KEY" "$ALPACA_API_BASE_URL" \
+            > src/test/resources/config.properties
         env:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ALPACA_API_BASE_URL: ${{ vars.ALPACA_API_BASE_URL }}
+      - name: Run tests
+        run: mvn -B test
