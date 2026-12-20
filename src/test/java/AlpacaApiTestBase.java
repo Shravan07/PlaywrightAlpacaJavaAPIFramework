@@ -56,38 +56,4 @@ public abstract class AlpacaApiTestBase {
 
 }
 
-    /* private Properties loadConfiguration() throws IOException {
 
-        Properties prop = new Properties();
-        FileInputStream fis = new FileInputStream("src/test/resources/config.properties");
-        prop.load(fis);
-
-        String keyId = System.getProperty("ALPACA_API_KEY_ID")!=null ? System.getProperty("ALPACA_API_KEY_ID") : prop.getProperty("ALPACA_API_KEY_ID");
-        String secretKey = System.getProperty("ALPACA_API_SECRET_KEY")!=null ? System.getProperty("ALPACA_API_SECRET_KEY") : prop.getProperty("ALPACA_API_SECRET_KEY");
-        String baseUrl = System.getProperty("ALPACA_API_BASE_URL")!=null ? System.getProperty("ALPACA_API_BASE_URL") : prop.getProperty("ALPACA_API_BASE_URL");
-
-       Properties config = new Properties();
-        try (InputStream input = AlpacaApiTestBase.class.getClassLoader().getResourceAsStream("config.properties")) {
-            if (input == null) {
-                throw new IllegalStateException(
-                        "Could not find config.properties on the test classpath. Copy config.properties.example to config.properties.");
-            }
-            config.load(input);
-        } catch (IOException e) {
-            throw new IllegalStateException("Could not read config.properties.", e);
-        }
-        return config; */
-
-
-    /* private String requiredSetting(Properties config, String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            value = config.getProperty(name);
-        }
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException(
-                    "Set " + name + " in config.properties or as an environment variable.");
-        }
-        return value;
-    }
-}   */
