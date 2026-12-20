@@ -29,5 +29,38 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
           ALPACA_API_BASE_URL: ${{ vars.ALPACA_API_BASE_URL }}
+
       - name: Run tests
         run: mvn -B test
+
+      - name: Set up Node.js for Allure
+        if: always()
+        id: setup-node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Allure Report CLI
+        if: always() && steps.setup-node.outcome == 'success'
+        id: install-allure
+        run: npm install --global allure@3.34.1
+
+      - name: Generate Allure report
+        if: always() && steps.install-allure.outcome == 'success'
+        run: |
+          if [ -z "$(find target/allure-results -maxdepth 1 -type f -name '*-result.json' -print -quit 2>/dev/null)" ]; then
+            echo "::warning::No Allure test results found; skipping report generation."
+            exit 0
+          fi
+          allure generate --clean target/allure-results -o allure-report
+
+      - name: Upload Allure report and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ github.run_number }}
+          path: |
+            allure-report/
+            target/allure-results/
+          if-no-files-found: warn
+          retention-days: 14
