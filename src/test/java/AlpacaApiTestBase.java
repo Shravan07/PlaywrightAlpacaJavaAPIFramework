@@ -14,7 +14,7 @@ public abstract class AlpacaApiTestBase {
     protected Playwright playwright;
     protected APIRequestContext apiRequestContext;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void createApiContext() throws IOException {
         Properties prop = new Properties();
         FileInputStream fis = new FileInputStream("src/test/resources/config.properties");
