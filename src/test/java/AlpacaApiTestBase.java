@@ -17,8 +17,9 @@ public abstract class AlpacaApiTestBase {
     @BeforeMethod(alwaysRun = true)
     public void createApiContext() throws IOException {
         Properties prop = new Properties();
-        FileInputStream fis = new FileInputStream("src/test/resources/config.properties");
-        prop.load(fis);
+        try (FileInputStream fis = new FileInputStream("src/test/resources/config.properties")) {
+            prop.load(fis);
+        }
 
         String keyId = System.getProperty("ALPACA_API_KEY_ID")!=null ? System.getProperty("ALPACA_API_KEY_ID") : prop.getProperty("ALPACA_API_KEY_ID");
         String secretKey = System.getProperty("ALPACA_API_SECRET_KEY")!=null ? System.getProperty("ALPACA_API_SECRET_KEY") : prop.getProperty("ALPACA_API_SECRET_KEY");
