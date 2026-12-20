@@ -21,6 +21,7 @@ jobs:
           test -n "$ALPACA_API_KEY_ID"
           test -n "$ALPACA_API_SECRET_KEY"
           test -n "$ALPACA_API_BASE_URL"
+          mkdir -p src/test/resources
           printf 'ALPACA_API_KEY_ID=%s\nALPACA_API_SECRET_KEY=%s\nALPACA_API_BASE_URL=%s\n' \
             "$ALPACA_API_KEY_ID" "$ALPACA_API_SECRET_KEY" "$ALPACA_API_BASE_URL" \
             > src/test/resources/config.properties
