@@ -35,7 +35,8 @@ public class OrderEntryTest extends AlpacaApiTestBase {
             String returnedClientOrderId = JsonPath.read(body, "$.client_order_id");
             Assert.assertEquals(returnedClientOrderId, clientOrderId,
                     "Response should include the submitted client order ID");
-            OrderVerifyTest.verifyOrderAppearsInOrders(apiRequestContext, clientOrderId);
+            //OrderVerifyTest.verifyOrderAppearsInOrders(apiRequestContext, clientOrderId);
+            OrderVerifyTest.verifyOrderAppearsInOrders(apiRequestContext, returnedClientOrderId);
             System.out.println("Paper order created with ID: " + orderId);
             System.out.println("Paper order created with client order ID: " + returnedClientOrderId);
 

@@ -27,8 +27,7 @@ public abstract class AlpacaApiTestBase {
 
         playwright = Playwright.create();
         try {
-            APIRequest request = playwright.request();
-            apiRequestContext = request.newContext(new APIRequest.NewContextOptions()
+            apiRequestContext = playwright.request().newContext(new APIRequest.NewContextOptions()
                     .setBaseURL(baseUrl)
                     .setExtraHTTPHeaders(Map.of(
                             "APCA-API-KEY-ID", keyId,
